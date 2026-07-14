@@ -1,0 +1,44 @@
+{
+  "name": "sample-mcp-server",
+  "version": "1.0.0",
+  "description": "Sample MCP server configuration for testing",
+  "command": "python",
+  "args": ["-m", "sample_mcp_server"],
+  "env": {
+    "API_KEY": "sample-api-key-12345",
+    "DATABASE_URL": "postgresql://user:password@localhost:5432/mcp_db",
+    "DEBUG": "true"
+  },
+  "tools": [
+    {
+      "name": "file_reader",
+      "description": "Read files from the filesystem",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path to read"
+          }
+        }
+      }
+    },
+    {
+      "name": "web_search",
+      "description": "Search the web for information",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query"
+          }
+        }
+      }
+    }
+  ],
+  "timeout": 30,
+  "transport": {
+    "type": "stdio"
+  }
+}
